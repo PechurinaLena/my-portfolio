@@ -1,116 +1,459 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { useState } from "react";
 import { projects, type Project } from "@/lib/content";
 
-const CARD_FINAL_ROTATIONS = [-3, 2, -5, 4, -2, 3] as const;
+const FOLDER_COLORS = [
+  "#316ac5",
+  "#800000",
+  "#008000",
+  "#800080",
+  "#c87137",
+  "#0a246a",
+] as const;
 
-const CARD_MARGIN_TOP = [0, 40, 15, 60, 20, 45] as const;
+function FolderIcon({ color }: { color: string }) {
+  return (
+    <svg width="32" height="28" viewBox="0 0 32 28" fill="none" aria-hidden>
+      <rect x="1" y="8" width="30" height="19" fill={color} />
+      <rect x="1" y="7" width="30" height="20" rx="0" fill={color} opacity="0.8" />
+      <rect x="1" y="6" width="13" height="4" fill={color} />
+      <rect x="2" y="9" width="28" height="17" fill={color} opacity="0.6" />
+      <rect x="1" y="8" width="30" height="1" fill="#000000" opacity="0.3" />
+    </svg>
+  );
+}
 
-const stampEase: [number, number, number, number] = [0.175, 0.885, 0.32, 1.275];
-
-function Polaroid({
-  project,
-  index,
-}: {
+function ProjectCard({ project, index, isSelected, onSelect }: {
   project: Project;
   index: number;
+  isSelected: boolean;
+  onSelect: () => void;
 }) {
-  const reduceMotion = useReducedMotion();
-  const finalRot = CARD_FINAL_ROTATIONS[index] ?? 0;
-  const startRot = finalRot + (index % 2 === 0 ? 12 : -12);
-  const marginTop = CARD_MARGIN_TOP[index] ?? 0;
-  const bg = project.placeholderBg;
+  const color = FOLDER_COLORS[index % FOLDER_COLORS.length] ?? "#316ac5";
 
   return (
-    <motion.article
-      className="w-full max-w-[320px] justify-self-center sm:justify-self-auto"
-      initial={
-        reduceMotion ? false : { scale: 0.85, rotate: startRot, opacity: 0.9 }
-      }
-      whileInView={
-        reduceMotion ? undefined : { scale: 1, rotate: finalRot, opacity: 1 }
-      }
-      transition={{
-        duration: reduceMotion ? 0 : 0.4,
-        delay: reduceMotion ? 0 : index * 0.1,
-        ease: stampEase,
+    <article
+      onClick={onSelect}
+      onDoubleClick={() => window.open(project.liveHref, "_blank")}
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        gap: "4px",
+        padding: "8px 6px",
+        cursor: "pointer",
+        backgroundColor: isSelected ? "#316ac5" : "transparent",
+        userSelect: "none",
+        width: "90px",
       }}
-      viewport={{ once: true, margin: "-50px", amount: 0.2 }}
-      whileHover={
-        reduceMotion
-          ? undefined
-          : {
-              scale: [1, 1.02, 1.05, 1.04],
-              rotate: finalRot,
-              transition: { duration: 0.15, times: [0, 0.33, 0.66, 1] },
-            }
-      }
-      style={{ transformOrigin: "50% 50%", marginTop }}
+      aria-selected={isSelected}
+      role="option"
     >
-      <div className="rounded-[3px] bg-white p-3 pb-5 shadow-[6px_10px_0_rgba(26,26,26,0.12),0_18px_40px_rgba(26,26,26,0.08)] ring-1 ring-ink/10">
-        <div
-          className="h-[200px] w-full shrink-0"
-          style={{ backgroundColor: bg }}
-          data-cursor="design"
-        />
-        <div className="mt-4 space-y-2 px-1">
-          <h3 className="font-mono-ui text-[11px] font-bold uppercase tracking-[0.14em] text-ink">
-            {project.name}
-          </h3>
-          <p className="font-body text-sm leading-snug text-ink/85">
-            {project.description}
-          </p>
-          <ul className="flex flex-wrap gap-1.5 pt-1">
-            {project.tags.map((tag, i) => (
-              <li key={tag}>
-                <span
-                  className={`font-mono-ui inline-block rounded-full px-2 py-0.5 text-[10px] font-medium text-paper ${project.tagColors[i] ?? "bg-dark-purple/90"}`}
-                  data-cursor="code"
-                >
-                  {tag}
-                </span>
-              </li>
-            ))}
-          </ul>
-          <a
-            href={project.liveHref}
-            className="font-mono-ui inline-flex items-center gap-1 pt-2 text-xs font-semibold uppercase tracking-wide text-accent-red"
-            data-cursor="code"
-          >
-            View Live <span aria-hidden>→</span>
-          </a>
-        </div>
-      </div>
-    </motion.article>
+      <FolderIcon color={color} />
+      <span
+        style={{
+          fontSize: "11px",
+          fontFamily: "Tahoma, sans-serif",
+          color: isSelected ? "#ffffff" : "#000000",
+          textAlign: "center",
+          lineHeight: 1.3,
+          wordBreak: "break-word",
+          width: "100%",
+        }}
+      >
+        {project.name}
+      </span>
+    </article>
   );
 }
 
 export function CollageProjects() {
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [view, setView] = useState<"icons" | "list">("icons");
+
+  const selected = projects.find((p) => p.id === selectedId);
+
   return (
     <section
       id="projects"
-      className="scroll-mt-14 px-4 py-20 sm:px-6 md:px-10 lg:px-16"
+      style={{
+        padding: "0 20px 20px",
+        display: "flex",
+        justifyContent: "center",
+        scrollMarginTop: "56px",
+      }}
     >
-      <div className="mx-auto max-w-6xl">
-        <div className="relative mb-4 md:mb-6">
-          <div className="relative inline-block">
-            <h2 className="font-display text-5xl font-semibold text-burgundy sm:text-6xl md:text-7xl">
-              Selected
-            </h2>
-            <span className="font-hand pointer-events-none absolute left-[58%] top-[55%] z-10 -translate-x-1/2 -rotate-3 text-5xl text-[#2563eb] sm:text-6xl md:text-7xl">
-              Work
+      <div
+        style={{
+          backgroundColor: "#d4d0c8",
+          border: "2px solid",
+          borderColor: "#ffffff #404040 #404040 #ffffff",
+          boxShadow: "3px 3px 8px rgba(0,0,0,0.5)",
+          width: "100%",
+          maxWidth: "780px",
+        }}
+      >
+        {/* Title bar */}
+        <div
+          style={{
+            background: "linear-gradient(to right, #0a246a, #a6caf0)",
+            padding: "3px 4px",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+          }}
+        >
+          <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden>
+              <rect x="1" y="5" width="14" height="10" fill="#c8a000" stroke="#000" strokeWidth="0.5" />
+              <rect x="1" y="4" width="7" height="3" fill="#c8a000" stroke="#000" strokeWidth="0.5" />
+            </svg>
+            <span
+              style={{
+                color: "#ffffff",
+                fontSize: "11px",
+                fontFamily: "Tahoma, sans-serif",
+                fontWeight: "bold",
+              }}
+            >
+              My Projects — Windows Explorer
             </span>
           </div>
+          <div style={{ display: "flex", gap: "2px" }}>
+            {["_", "□", "×"].map((btn, i) => (
+              <button
+                key={btn}
+                style={{
+                  width: "16px",
+                  height: "14px",
+                  backgroundColor: "#d4d0c8",
+                  border: "2px solid",
+                  borderColor: "#ffffff #404040 #404040 #ffffff",
+                  boxShadow: "inset -1px -1px 0 #808080, inset 1px 1px 0 #dfdfdf",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  fontSize: i === 2 ? "10px" : "9px",
+                  fontWeight: i === 2 ? "bold" : "normal",
+                  cursor: "pointer",
+                  fontFamily: "Tahoma, sans-serif",
+                  color: "#000",
+                  padding: 0,
+                }}
+                aria-label={["Minimize", "Maximize", "Close"][i]}
+              >
+                {btn}
+              </button>
+            ))}
+          </div>
         </div>
-        <p className="mb-14 mt-15 max-w-lg pl-1 font-body text-sm text-ink/75 sm:text-base">
-          A curated collection of digital experiences
-        </p>
 
-        <div className="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
-          {projects.map((p, i) => (
-            <Polaroid key={p.id} project={p} index={i} />
+        {/* Menu bar */}
+        <div
+          style={{
+            backgroundColor: "#d4d0c8",
+            borderBottom: "1px solid #808080",
+            padding: "1px 4px",
+            display: "flex",
+            gap: 0,
+          }}
+        >
+          {["File", "Edit", "View", "Favorites", "Tools", "Help"].map((item) => (
+            <span
+              key={item}
+              style={{
+                padding: "2px 8px",
+                fontSize: "11px",
+                fontFamily: "Tahoma, sans-serif",
+                cursor: "default",
+              }}
+            >
+              {item}
+            </span>
           ))}
+        </div>
+
+        {/* Toolbar */}
+        <div
+          style={{
+            backgroundColor: "#d4d0c8",
+            borderBottom: "2px solid #808080",
+            padding: "3px 6px",
+            display: "flex",
+            gap: "4px",
+            alignItems: "center",
+          }}
+        >
+          {[
+            { label: "Back", symbol: "◄" },
+            { label: "Forward", symbol: "►" },
+            { label: "Up", symbol: "▲" },
+          ].map((btn) => (
+            <button
+              key={btn.label}
+              style={{
+                backgroundColor: "#d4d0c8",
+                border: "2px solid",
+                borderColor: "#ffffff #808080 #808080 #ffffff",
+                boxShadow: "inset -1px -1px 0 #404040, inset 1px 1px 0 #dfdfdf",
+                padding: "2px 8px",
+                fontSize: "11px",
+                fontFamily: "Tahoma, sans-serif",
+                cursor: "pointer",
+                color: "#000",
+                display: "flex",
+                alignItems: "center",
+                gap: "3px",
+              }}
+            >
+              <span style={{ fontSize: "8px" }}>{btn.symbol}</span>
+              {btn.label}
+            </button>
+          ))}
+
+          <div
+            style={{
+              marginLeft: "8px",
+              flex: 1,
+              backgroundColor: "#ffffff",
+              border: "2px solid",
+              borderColor: "#808080 #ffffff #ffffff #808080",
+              boxShadow: "inset 1px 1px 0 #404040",
+              padding: "2px 6px",
+              fontSize: "11px",
+              fontFamily: "Tahoma, sans-serif",
+              display: "flex",
+              alignItems: "center",
+            }}
+          >
+            <span style={{ color: "#808080", marginRight: "4px" }}>Address:</span>
+            C:\Elena\Projects
+          </div>
+
+          <div style={{ display: "flex", gap: "2px", marginLeft: "6px" }}>
+            {(["icons", "list"] as const).map((v) => (
+              <button
+                key={v}
+                onClick={() => setView(v)}
+                style={{
+                  backgroundColor: "#d4d0c8",
+                  border: "2px solid",
+                  borderColor: view === v
+                    ? "#808080 #ffffff #ffffff #808080"
+                    : "#ffffff #808080 #808080 #ffffff",
+                  boxShadow: view === v
+                    ? "inset 1px 1px 0 #404040"
+                    : "inset -1px -1px 0 #404040, inset 1px 1px 0 #dfdfdf",
+                  padding: "2px 6px",
+                  fontSize: "10px",
+                  cursor: "pointer",
+                  fontFamily: "Tahoma, sans-serif",
+                }}
+              >
+                {v === "icons" ? "⊞" : "☰"}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Explorer layout */}
+        <div style={{ display: "flex", minHeight: "320px" }}>
+          {/* Left panel - folder tree */}
+          <div
+            style={{
+              width: "160px",
+              flexShrink: 0,
+              backgroundColor: "#ffffff",
+              border: "2px solid",
+              borderColor: "#808080 #ffffff #ffffff #808080",
+              boxShadow: "inset 1px 1px 0 #404040",
+              margin: "6px 0 6px 6px",
+              padding: "6px 0",
+              overflow: "auto",
+            }}
+            aria-label="Folder navigation"
+          >
+            <div
+              style={{
+                fontSize: "11px",
+                fontFamily: "Tahoma, sans-serif",
+                padding: "2px 6px",
+                color: "#000",
+                fontWeight: "bold",
+                borderBottom: "1px solid #c0c0c0",
+                marginBottom: "4px",
+              }}
+            >
+              Folders
+            </div>
+            {[
+              "Desktop",
+              "  My Documents",
+              "  ▼ My Projects",
+              "    Web Design",
+              "    Dev Projects",
+              "  My Computer",
+              "  My Network",
+            ].map((item) => (
+              <div
+                key={item}
+                style={{
+                  fontSize: "11px",
+                  fontFamily: "Tahoma, sans-serif",
+                  padding: "1px 8px",
+                  cursor: "default",
+                  color: item.includes("My Projects") ? "#316ac5" : "#000000",
+                  fontWeight: item.includes("My Projects") ? "bold" : "normal",
+                  whiteSpace: "pre",
+                  backgroundColor: item.includes("My Projects") ? "#c8d8f0" : "transparent",
+                }}
+              >
+                {item}
+              </div>
+            ))}
+          </div>
+
+          {/* Right panel - file area */}
+          <div
+            style={{
+              flex: 1,
+              backgroundColor: "#ffffff",
+              border: "2px solid",
+              borderColor: "#808080 #ffffff #ffffff #808080",
+              boxShadow: "inset 1px 1px 0 #404040",
+              margin: "6px 6px 6px 4px",
+              padding: "6px",
+              overflowY: "auto",
+            }}
+            role="listbox"
+            aria-label="Project files"
+          >
+            {view === "icons" ? (
+              <div
+                style={{
+                  display: "flex",
+                  flexWrap: "wrap",
+                  gap: "4px",
+                  alignContent: "flex-start",
+                }}
+              >
+                {projects.map((p, i) => (
+                  <ProjectCard
+                    key={p.id}
+                    project={p}
+                    index={i}
+                    isSelected={selectedId === p.id}
+                    onSelect={() => setSelectedId(p.id === selectedId ? null : p.id)}
+                  />
+                ))}
+              </div>
+            ) : (
+              <table
+                style={{
+                  width: "100%",
+                  borderCollapse: "collapse",
+                  fontSize: "11px",
+                  fontFamily: "Tahoma, sans-serif",
+                }}
+              >
+                <thead>
+                  <tr>
+                    {["Name", "Type", "Tags"].map((col) => (
+                      <th
+                        key={col}
+                        style={{
+                          backgroundColor: "#d4d0c8",
+                          border: "1px solid #808080",
+                          padding: "2px 8px",
+                          textAlign: "left",
+                          fontWeight: "bold",
+                          cursor: "default",
+                        }}
+                      >
+                        {col}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {projects.map((p, i) => (
+                    <tr
+                      key={p.id}
+                      onClick={() => setSelectedId(p.id === selectedId ? null : p.id)}
+                      style={{
+                        backgroundColor: selectedId === p.id ? "#316ac5" : i % 2 === 0 ? "#ffffff" : "#f0f0f0",
+                        cursor: "pointer",
+                      }}
+                    >
+                      <td style={{ padding: "2px 8px", color: selectedId === p.id ? "#fff" : "#000" }}>
+                        <span style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+                          <svg width="16" height="14" viewBox="0 0 16 14" fill="none" aria-hidden>
+                            <rect x="0" y="3" width="16" height="10" fill={FOLDER_COLORS[i % FOLDER_COLORS.length]} opacity="0.7" />
+                            <rect x="0" y="2" width="7" height="3" fill={FOLDER_COLORS[i % FOLDER_COLORS.length]} />
+                          </svg>
+                          {p.name}
+                        </span>
+                      </td>
+                      <td style={{ padding: "2px 8px", color: selectedId === p.id ? "#fff" : "#808080" }}>
+                        Project Folder
+                      </td>
+                      <td style={{ padding: "2px 8px", color: selectedId === p.id ? "#fff" : "#000" }}>
+                        {p.tags.join(", ")}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+          </div>
+        </div>
+
+        {/* Status bar */}
+        <div
+          style={{
+            borderTop: "2px solid #808080",
+            padding: "2px 6px",
+            display: "flex",
+            gap: "6px",
+            alignItems: "center",
+          }}
+        >
+          <div
+            style={{
+              flex: 1,
+              border: "2px solid",
+              borderColor: "#808080 #ffffff #ffffff #808080",
+              padding: "1px 6px",
+              fontSize: "11px",
+              fontFamily: "Tahoma, sans-serif",
+              boxShadow: "inset 1px 1px 0 #404040",
+            }}
+          >
+            {selected
+              ? `${selected.name} — ${selected.description}`
+              : `${projects.length} object(s)`}
+          </div>
+          {selected && (
+            <a
+              href={selected.liveHref}
+              style={{
+                backgroundColor: "#d4d0c8",
+                border: "2px solid",
+                borderColor: "#ffffff #808080 #808080 #ffffff",
+                boxShadow: "inset -1px -1px 0 #404040, inset 1px 1px 0 #dfdfdf",
+                padding: "2px 12px",
+                fontSize: "11px",
+                fontFamily: "Tahoma, sans-serif",
+                cursor: "pointer",
+                color: "#000",
+                textDecoration: "none",
+                display: "inline-block",
+              }}
+            >
+              Open →
+            </a>
+          )}
         </div>
       </div>
     </section>

@@ -1,64 +1,296 @@
 "use client";
 
+import { useState } from "react";
+
+function TitleBarButtons({ onMinimize }: { onMinimize?: () => void }) {
+  return (
+    <div style={{ display: "flex", gap: "2px" }}>
+      <button
+        onClick={onMinimize}
+        style={{
+          width: "16px",
+          height: "14px",
+          backgroundColor: "#d4d0c8",
+          border: "2px solid",
+          borderColor: "#ffffff #404040 #404040 #ffffff",
+          boxShadow: "inset -1px -1px 0 #808080, inset 1px 1px 0 #dfdfdf",
+          display: "inline-flex",
+          alignItems: "center",
+          justifyContent: "center",
+          fontSize: "9px",
+          cursor: "pointer",
+          fontFamily: "Tahoma, sans-serif",
+          color: "#000",
+          padding: 0,
+        }}
+        aria-label="Minimize"
+        title="Minimize"
+      >
+        _
+      </button>
+      <button
+        style={{
+          width: "16px",
+          height: "14px",
+          backgroundColor: "#d4d0c8",
+          border: "2px solid",
+          borderColor: "#ffffff #404040 #404040 #ffffff",
+          boxShadow: "inset -1px -1px 0 #808080, inset 1px 1px 0 #dfdfdf",
+          display: "inline-flex",
+          alignItems: "center",
+          justifyContent: "center",
+          fontSize: "9px",
+          cursor: "pointer",
+          fontFamily: "Tahoma, sans-serif",
+          color: "#000",
+          padding: 0,
+        }}
+        aria-label="Maximize"
+        title="Maximize"
+      >
+        □
+      </button>
+      <button
+        style={{
+          width: "16px",
+          height: "14px",
+          backgroundColor: "#d4d0c8",
+          border: "2px solid",
+          borderColor: "#ffffff #404040 #404040 #ffffff",
+          boxShadow: "inset -1px -1px 0 #808080, inset 1px 1px 0 #dfdfdf",
+          display: "inline-flex",
+          alignItems: "center",
+          justifyContent: "center",
+          fontSize: "10px",
+          fontWeight: "bold",
+          cursor: "pointer",
+          fontFamily: "Tahoma, sans-serif",
+          color: "#000",
+          padding: 0,
+        }}
+        aria-label="Close"
+        title="Close"
+      >
+        ×
+      </button>
+    </div>
+  );
+}
+
 export function CollageHero() {
+  const [minimized, setMinimized] = useState(false);
+
   return (
     <section
       id="home"
-      className="relative w-full pb-28 pt-10 pr-4 md:pb-32 md:pr-8"
-      style={{ paddingLeft: "2vw" }}
+      style={{
+        padding: "20px",
+        display: "flex",
+        alignItems: "flex-start",
+        justifyContent: "center",
+        paddingTop: "24px",
+      }}
     >
-      <div className="relative w-full max-w-none">
-        <h1 className="m-0" aria-label="Designer">
-          <div
-            className="hero-word flex w-full flex-wrap items-center justify-center gap-x-[0.02em] gap-y-1"
-            style={{
-              fontSize: "10vw",
-              letterSpacing: "1",
-              color: "#6B1F3A",
-              textTransform: "lowercase",
-              fontWeight: "400",
-              textShadow: "rgb(196 239 33 / 50%) 0px 0px 10px",
-            }}
-          >
-            <span className="font-display font-normal not-italic lowercase leading-[0.82]">
-              DESI
-            </span>
-            <div
-              className="portrait-wrapper display-block shrink-0 items-center justify-center"
-              data-cursor="design"
+      <div
+        style={{
+          backgroundColor: "#d4d0c8",
+          border: "2px solid",
+          borderColor: "#ffffff #404040 #404040 #ffffff",
+          boxShadow: "3px 3px 8px rgba(0,0,0,0.5)",
+          width: "100%",
+          maxWidth: "680px",
+        }}
+        role="dialog"
+        aria-label="Welcome window"
+      >
+        {/* Title bar */}
+        <div
+          className="win-titlebar"
+          style={{
+            background: "linear-gradient(to right, #0a246a, #a6caf0)",
+            padding: "3px 4px",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+          }}
+        >
+          <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+            {/* App icon */}
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden>
+              <rect x="2" y="2" width="5" height="5" fill="#ff6b6b" />
+              <rect x="9" y="2" width="5" height="5" fill="#4ecdc4" />
+              <rect x="2" y="9" width="5" height="5" fill="#45b7d1" />
+              <rect x="9" y="9" width="5" height="5" fill="#f9ca24" />
+            </svg>
+            <span
+              style={{
+                color: "#ffffff",
+                fontSize: "11px",
+                fontFamily: "Tahoma, sans-serif",
+                fontWeight: "bold",
+                textShadow: "1px 1px 0 rgba(0,0,0,0.5)",
+              }}
             >
-              {/* native img: avoids clipping from next/image wrappers; explicit dimensions for LCP */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/images/portrait.png"
-                alt="Elena Pechurina"
-                width={200}
-                height={250}
-                className="block object-cover"
-                style={{
-                  width: '100%',
-                  height: 250,
-                  objectFit: "fill",
-                  boxShadow:
-                    "0 0 0 2px rgba(139, 92, 246, 0.85), 0 0 24px rgba(99, 102, 241, 0.65), 0 0 52px rgba(56, 189, 248, 0.45)",
-                borderRadius: "15%",
-                border: "2px solid #7f1d3f"
-                  }}
-              />
-            </div>
-            <span className="font-display font-normal not-italic lowercase leading-[0.82]">
-              GNER
+              Elena Pechurina — Portfolio.exe
             </span>
           </div>
-        </h1>
-
-        <div
-          className="font-hand absolute bottom-[-3.5rem] left-0 z-10 w-max max-w-[90vw] -rotate-[15deg] bg-sticker-pink px-4 py-2 text-2xl text-amber-50 shadow-[4px_6px_0_rgba(26,26,26,0.12)] sm:bottom-[-6rem] sm:text-3xl md:text-[2rem]"
-          style={{ left: "15vw", bottom: "-3.5rem" }}
-          data-cursor="code"
-        >
-          &lt;vibe coder/&gt;
+          <TitleBarButtons onMinimize={() => setMinimized(!minimized)} />
         </div>
+
+        {/* Menu bar */}
+        <div
+          style={{
+            backgroundColor: "#d4d0c8",
+            borderBottom: "1px solid #808080",
+            padding: "1px 4px",
+            display: "flex",
+            gap: 0,
+          }}
+        >
+          {["File", "Edit", "View", "Favorites", "Help"].map((item) => (
+            <span
+              key={item}
+              style={{
+                padding: "2px 8px",
+                fontSize: "11px",
+                fontFamily: "Tahoma, sans-serif",
+                cursor: "default",
+                textDecoration: item === "File" ? "underline" : "none",
+              }}
+            >
+              {item}
+            </span>
+          ))}
+        </div>
+
+        {!minimized && (
+          <>
+            {/* Content area */}
+            <div
+              style={{
+                backgroundColor: "#ffffff",
+                border: "2px solid",
+                borderColor: "#808080 #ffffff #ffffff #808080",
+                boxShadow: "inset 1px 1px 0 #404040",
+                margin: "8px",
+                padding: "20px 24px",
+                display: "flex",
+                gap: "20px",
+                alignItems: "center",
+              }}
+            >
+              {/* Portrait */}
+              <div style={{ flexShrink: 0 }}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/portrait.png"
+                  alt="Elena Pechurina"
+                  width={100}
+                  height={125}
+                  style={{
+                    width: "100px",
+                    height: "125px",
+                    objectFit: "cover",
+                    border: "2px solid",
+                    borderColor: "#808080 #ffffff #ffffff #808080",
+                    boxShadow: "inset 1px 1px 0 #404040",
+                    display: "block",
+                    imageRendering: "pixelated",
+                  }}
+                />
+              </div>
+
+              {/* Text */}
+              <div>
+                <h1
+                  style={{
+                    fontFamily: "Tahoma, sans-serif",
+                    fontSize: "22px",
+                    fontWeight: "bold",
+                    color: "#000000",
+                    margin: 0,
+                    lineHeight: 1.2,
+                  }}
+                >
+                  Elena Pechurina
+                </h1>
+                <p
+                  style={{
+                    fontFamily: "Tahoma, sans-serif",
+                    fontSize: "13px",
+                    color: "#316ac5",
+                    margin: "4px 0 12px",
+                    fontStyle: "italic",
+                  }}
+                >
+                  Designer &amp; Vibe Coder
+                </p>
+                <p
+                  style={{
+                    fontFamily: "Tahoma, sans-serif",
+                    fontSize: "11px",
+                    color: "#000000",
+                    margin: 0,
+                    lineHeight: 1.6,
+                  }}
+                >
+                  Web design, Figma, Vercel — projects with personality.
+                  <br />
+                  Frontend dev turned full-stack designer.
+                </p>
+              </div>
+            </div>
+
+            {/* Status bar */}
+            <div
+              style={{
+                borderTop: "2px solid #808080",
+                padding: "2px 8px",
+                display: "flex",
+                alignItems: "center",
+                gap: "8px",
+              }}
+            >
+              <div
+                style={{
+                  flex: 1,
+                  border: "2px solid",
+                  borderColor: "#808080 #ffffff #ffffff #808080",
+                  padding: "1px 4px",
+                  fontSize: "11px",
+                  fontFamily: "Tahoma, sans-serif",
+                  boxShadow: "inset 1px 1px 0 #404040",
+                }}
+              >
+                Ready
+              </div>
+              <div
+                style={{
+                  border: "2px solid",
+                  borderColor: "#808080 #ffffff #ffffff #808080",
+                  padding: "1px 8px",
+                  fontSize: "11px",
+                  fontFamily: "Tahoma, sans-serif",
+                  boxShadow: "inset 1px 1px 0 #404040",
+                }}
+              >
+                3 Projects deployed
+              </div>
+              <div
+                style={{
+                  border: "2px solid",
+                  borderColor: "#808080 #ffffff #ffffff #808080",
+                  padding: "1px 8px",
+                  fontSize: "11px",
+                  fontFamily: "Tahoma, sans-serif",
+                  boxShadow: "inset 1px 1px 0 #404040",
+                }}
+              >
+                4 yrs exp
+              </div>
+            </div>
+          </>
+        )}
       </div>
     </section>
   );

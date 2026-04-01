@@ -2,31 +2,53 @@
 
 :root {
   color-scheme: light;
-  --paper: #fcf0db;
-  --ink: #1b2b38;
-  --burgundy: #681e38;
-  --sticker-pink: #e33273;
-  --olive-gold: #cc8630;
-  --dark-purple: #8224b9;
-  --accent-red: #d24141;
+
+  /* Windows 2000 color palette */
+  --win-bg: #008080;           /* Classic teal desktop */
+  --win-silver: #d4d0c8;       /* Window/panel background */
+  --win-silver-dark: #a0998a;  /* Darker grey */
+  --win-title-from: #0a246a;   /* Title bar gradient start */
+  --win-title-to: #a6caf0;     /* Title bar gradient end */
+  --win-white: #ffffff;
+  --win-black: #000000;
+  --win-blue: #0000aa;         /* Classic dialog blue */
+  --win-navy: #0a246a;
+  --win-highlight: #316ac5;    /* Selected item blue */
+  --win-yellow: #ffff00;       /* Highlight yellow */
+
+  /* Semantic tokens */
+  --background: var(--win-bg);
+  --foreground: var(--win-black);
+  --paper: var(--win-silver);
+  --ink: var(--win-black);
+  --accent: var(--win-highlight);
 }
 
 @theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
   --color-paper: var(--paper);
   --color-ink: var(--ink);
-  --color-burgundy: var(--burgundy);
-  --color-sticker-pink: var(--sticker-pink);
-  --color-olive-gold: var(--olive-gold);
-  --color-dark-purple: var(--dark-purple);
-  --color-accent-red: var(--accent-red);
+  --color-win-bg: var(--win-bg);
+  --color-win-silver: var(--win-silver);
+  --color-win-silver-dark: var(--win-silver-dark);
+  --color-win-title-from: var(--win-title-from);
+  --color-win-title-to: var(--win-title-to);
+  --color-win-white: var(--win-white);
+  --color-win-black: var(--win-black);
+  --color-win-blue: var(--win-blue);
+  --color-win-navy: var(--win-navy);
+  --color-win-highlight: var(--win-highlight);
+  --color-win-yellow: var(--win-yellow);
+  --color-accent: var(--accent);
 }
 
 @utility font-display {
-  font-family: var(--font-jacques-francois-shadow), ui-serif, serif;
+  font-family: var(--font-space-mono), ui-monospace, monospace;
 }
 
 @utility font-hand {
-  font-family: var(--font-caveat), cursive;
+  font-family: var(--font-space-mono), ui-monospace, monospace;
 }
 
 @utility font-mono-ui {
@@ -34,7 +56,63 @@
 }
 
 @utility font-body {
-  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  font-family: 'Tahoma', var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Win2000 beveled border utilities */
+@utility win-raised {
+  border-style: solid;
+  border-width: 2px;
+  border-color: #ffffff #808080 #808080 #ffffff;
+  box-shadow: inset -1px -1px 0 #404040, inset 1px 1px 0 #dfdfdf;
+}
+
+@utility win-sunken {
+  border-style: solid;
+  border-width: 2px;
+  border-color: #808080 #ffffff #ffffff #808080;
+  box-shadow: inset 1px 1px 0 #404040, inset -1px -1px 0 #dfdfdf;
+}
+
+@utility win-window {
+  background-color: var(--win-silver);
+  border-style: solid;
+  border-width: 2px;
+  border-color: #ffffff #404040 #404040 #ffffff;
+  box-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5);
+}
+
+@utility win-button {
+  background-color: var(--win-silver);
+  border-style: solid;
+  border-width: 2px;
+  border-color: #ffffff #808080 #808080 #ffffff;
+  box-shadow: inset -1px -1px 0 #404040, inset 1px 1px 0 #dfdfdf;
+  cursor: pointer;
+  padding: 3px 10px;
+  font-size: 11px;
+  font-family: 'Tahoma', sans-serif;
+  color: var(--win-black);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+@utility win-button-active {
+  border-color: #808080 #ffffff #ffffff #808080;
+  box-shadow: inset 1px 1px 0 #404040, inset -1px -1px 0 #dfdfdf;
+}
+
+@utility win-input {
+  background-color: #ffffff;
+  border-style: solid;
+  border-width: 2px;
+  border-color: #808080 #ffffff #ffffff #808080;
+  box-shadow: inset 1px 1px 0 #404040;
+  padding: 2px 4px;
+  font-size: 11px;
+  font-family: 'Tahoma', sans-serif;
+  color: var(--win-black);
 }
 
 html {
@@ -48,26 +126,117 @@ html {
 }
 
 body {
-  background-color: var(--paper);
-  color: var(--ink);
+  background-color: var(--win-bg);
+  color: var(--win-black);
+  font-family: 'Tahoma', sans-serif;
+  font-size: 11px;
 }
 
-.paper-grain {
-  position: relative;
+/* Win2000 title bar gradient */
+.win-titlebar {
+  background: linear-gradient(to right, var(--win-title-from), var(--win-title-to));
+  padding: 3px 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  user-select: none;
 }
 
-.paper-grain::before {
-  content: "";
-  pointer-events: none;
-  position: absolute;
-  inset: 0;
-  opacity: 0.28;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 180px 180px;
+.win-titlebar-btn {
+  width: 16px;
+  height: 14px;
+  background-color: var(--win-silver);
+  border: 2px solid;
+  border-color: #ffffff #404040 #404040 #ffffff;
+  box-shadow: inset -1px -1px 0 #808080, inset 1px 1px 0 #dfdfdf;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  cursor: pointer;
+  font-family: 'Tahoma', sans-serif;
+  color: #000;
 }
 
+/* Win2000 menu bar */
+.win-menubar {
+  background-color: var(--win-silver);
+  border-bottom: 1px solid #808080;
+  padding: 1px 2px;
+  display: flex;
+  gap: 0;
+}
+
+.win-menubar-item {
+  padding: 2px 8px;
+  font-size: 11px;
+  font-family: 'Tahoma', sans-serif;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.win-menubar-item:hover {
+  background-color: var(--win-highlight);
+  color: white;
+}
+
+/* Taskbar at bottom */
+.win-taskbar {
+  background: linear-gradient(to bottom, #c0bdb6 0%, #a8a39a 100%);
+  border-top: 2px solid #ffffff;
+  height: 36px;
+  display: flex;
+  align-items: stretch;
+  padding: 2px 2px;
+  gap: 2px;
+}
+
+.win-start-btn {
+  background: linear-gradient(to bottom, #e0ddd6 0%, #b8b4ac 100%);
+  border: 2px solid;
+  border-color: #ffffff #404040 #404040 #ffffff;
+  box-shadow: inset -1px -1px 0 #808080, inset 1px 1px 0 #dfdfdf;
+  padding: 0 8px;
+  font-weight: bold;
+  font-size: 11px;
+  font-family: 'Tahoma', sans-serif;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+/* Selection */
 ::selection {
-  background: color-mix(in oklab, var(--burgundy) 22%, transparent);
-  color: var(--ink);
+  background: var(--win-highlight);
+  color: #ffffff;
+}
+
+/* Desktop wallpaper pattern - classic Win2000 teal */
+.win-desktop {
+  background-color: var(--win-bg);
+  min-height: 100vh;
+  padding: 8px;
+}
+
+/* Scrollbar styles */
+::-webkit-scrollbar {
+  width: 16px;
+  height: 16px;
+}
+::-webkit-scrollbar-track {
+  background: var(--win-silver);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--win-silver);
+  border: 2px solid;
+  border-color: #ffffff #404040 #404040 #ffffff;
+}
+::-webkit-scrollbar-button {
+  background: var(--win-silver);
+  border: 2px solid;
+  border-color: #ffffff #404040 #404040 #ffffff;
+  display: block;
+  height: 16px;
+  width: 16px;
 }

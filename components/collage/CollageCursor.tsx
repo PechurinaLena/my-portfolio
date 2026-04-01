@@ -38,9 +38,9 @@ export function CollageCursor() {
 
     const loop = () => {
       if (!active) return;
-      const lerp = 0.15;
-      smooth.current.x += (target.current.x - smooth.current.x) * lerp;
-      smooth.current.y += (target.current.y - smooth.current.y) * lerp;
+      // Snap cursor immediately for Win2000 feel — no lag
+      smooth.current.x = target.current.x;
+      smooth.current.y = target.current.y;
       const el = mover.current;
       if (el) {
         el.style.transform = `translate3d(${smooth.current.x}px,${smooth.current.y}px,0)`;
@@ -69,29 +69,40 @@ export function CollageCursor() {
   if (!enabled) return null;
 
   return (
-    <div
-      className="pointer-events-none fixed inset-0 z-[9999]"
-      aria-hidden
-    >
+    <div className="pointer-events-none fixed inset-0 z-[9999]" aria-hidden>
       <div ref={mover} className="absolute left-0 top-0 will-change-transform">
-        <div className="-translate-x-1/2 -translate-y-1/2">
+        {/* Classic Win2000 arrow cursor shape */}
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 20 20"
+          fill="none"
+          style={{ display: "block" }}
+        >
           {mode === "default" && (
-            <span
-              className="block rounded-full bg-accent-red"
-              style={{ width: 12, height: 12 }}
-            />
+            <>
+              <polygon points="2,2 2,16 6,12 9,18 11,17 8,11 13,11" fill="white" stroke="black" strokeWidth="1" />
+            </>
           )}
           {mode === "code" && (
-            <span className="font-mono-ui text-sm font-bold text-burgundy drop-shadow-sm">
-              &lt;/&gt;
-            </span>
+            <>
+              {/* I-beam cursor */}
+              <line x1="10" y1="2" x2="10" y2="18" stroke="black" strokeWidth="2" />
+              <line x1="7" y1="2" x2="13" y2="2" stroke="black" strokeWidth="1.5" />
+              <line x1="7" y1="18" x2="13" y2="18" stroke="black" strokeWidth="1.5" />
+            </>
           )}
           {mode === "design" && (
-            <span className="text-lg leading-none text-burgundy drop-shadow-sm">
-              ✦
-            </span>
+            <>
+              {/* Crosshair cursor */}
+              <line x1="10" y1="2" x2="10" y2="8" stroke="black" strokeWidth="1.5" />
+              <line x1="10" y1="12" x2="10" y2="18" stroke="black" strokeWidth="1.5" />
+              <line x1="2" y1="10" x2="8" y2="10" stroke="black" strokeWidth="1.5" />
+              <line x1="12" y1="10" x2="18" y2="10" stroke="black" strokeWidth="1.5" />
+              <circle cx="10" cy="10" r="2" stroke="black" strokeWidth="1.5" fill="none" />
+            </>
           )}
-        </div>
+        </svg>
       </div>
     </div>
   );
