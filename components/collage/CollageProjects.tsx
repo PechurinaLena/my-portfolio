@@ -15,12 +15,14 @@ function Polaroid({
 }: {
   project: Project;
   index: number;
+  image: string;
 }) {
   const reduceMotion = useReducedMotion();
   const finalRot = CARD_FINAL_ROTATIONS[index] ?? 0;
   const startRot = finalRot + (index % 2 === 0 ? 12 : -12);
   const marginTop = CARD_MARGIN_TOP[index] ?? 0;
   const bg = project.placeholderBg;
+  const imageUrl = project.image;
 
   return (
     <motion.article
@@ -51,7 +53,7 @@ function Polaroid({
       <div className="rounded-[3px] bg-white p-3 pb-5 shadow-[6px_10px_0_rgba(26,26,26,0.12),0_18px_40px_rgba(26,26,26,0.08)] ring-1 ring-ink/10">
         <div
           className="h-[200px] w-full shrink-0"
-          style={{ backgroundColor: bg }}
+          style={{ backgroundImage: `url(${imageUrl})`, backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat"}}
           data-cursor="design"
         />
         <div className="mt-4 space-y-2 px-1">

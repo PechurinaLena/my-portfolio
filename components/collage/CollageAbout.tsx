@@ -48,7 +48,7 @@ export function CollageAbout() {
   return (
     <section
       id="about"
-      className="relative min-h-[600px] scroll-mt-14 px-4 py-20 sm:px-6 md:px-10 lg:px-16"
+      className="relative min-h-[500px] scroll-mt-14 px-4 py-20 sm:px-6 md:px-10 lg:px-16"
     >
       <div className="relative mx-auto max-w-6xl">
         <div className="relative mb-12 md:mb-16">

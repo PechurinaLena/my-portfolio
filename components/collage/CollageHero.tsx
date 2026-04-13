@@ -4,10 +4,10 @@ export function CollageHero() {
   return (
     <section
       id="home"
-      className="relative w-full pb-28 pt-10 pr-4 md:pb-32 md:pr-8"
+      className="relative w-full pb-45 pt-30 pr-4 md:pb-32 md:pr-8"
       style={{ paddingLeft: "2vw" }}
     >
-      <div className="relative w-full max-w-none">
+      <div className="relative w-full max-w-none mb-20">
         <h1 className="m-0" aria-label="Designer">
           <div
             className="hero-word flex w-full flex-wrap items-center justify-center gap-x-[0.02em] gap-y-1"
@@ -53,8 +53,15 @@ export function CollageHero() {
         </h1>
 
         <div
-          className="font-hand absolute bottom-[-3.5rem] left-0 z-10 w-max max-w-[90vw] -rotate-[15deg] bg-sticker-pink px-4 py-2 text-2xl text-amber-50 shadow-[4px_6px_0_rgba(26,26,26,0.12)] sm:bottom-[-6rem] sm:text-3xl md:text-[2rem]"
-          style={{ left: "15vw", bottom: "-3.5rem" }}
+          className="font-hand absolute bottom-[-3.5rem] left-0 z-10 w-max max-w-[90vw] -rotate-[15deg] bg-sticker-green px-4 py-2 text-2xl text-amber-50 shadow-[4px_6px_0_rgba(26,26,26,0.12)] sm:bottom-[6rem] sm:text-3xl md:text-[2rem]"
+          style={{ left: "15vw", bottom: "-2.5rem" }}
+          data-cursor="code"
+        >
+          &lt;web designer/&gt;
+        </div>
+        <div
+          className="font-hand absolute bottom-[-3.5rem] left-0 z-10 w-max max-w-[90vw] -rotate-[-15deg] bg-sticker-pink px-4 py-2 text-2xl text-amber-50 shadow-[4px_6px_0_rgba(26,26,26,0.12)] sm:bottom-[-6rem] sm:text-3xl md:text-[2rem]"
+          style={{ left: "70vw", bottom: "-2.5rem" }}
           data-cursor="code"
         >
           &lt;vibe coder/&gt;

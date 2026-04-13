@@ -6,6 +6,7 @@
   --ink: #1b2b38;
   --burgundy: #681e38;
   --sticker-pink: #e33273;
+  --sticker-green: #13b064;
   --olive-gold: #cc8630;
   --dark-purple: #8224b9;
   --accent-red: #d24141;
@@ -16,6 +17,7 @@
   --color-ink: var(--ink);
   --color-burgundy: var(--burgundy);
   --color-sticker-pink: var(--sticker-pink);
+  --color-sticker-green: var(--sticker-green);
   --color-olive-gold: var(--olive-gold);
   --color-dark-purple: var(--dark-purple);
   --color-accent-red: var(--accent-red);

@@ -1,6 +1,6 @@
 export const person = {
   name: "Elena Pechurina",
-  monogram: "EP",
+  monogram: "Elena Pechurina Portfolio",
 } as const;
 
 export const aboutBody = `Hi, I'm Elena. I started in code, moved to web design, and never fully left either world.
@@ -12,11 +12,11 @@ export const contactContent = {
   heading: "Got a project with personality?",
   subtext: "Let's talk",
   ctaLabel: "Get In Touch",
-  discordHref: "https://discord.com/users/elename",
-  telegramHref: "https://t.me/elename",
-  githubHref: "https://github.com/elename",
-  linkedinHref: "https://www.linkedin.com/in/elename",
-  behanceHref: "https://www.behance.net/elename",
+  discordHref: "https://discord.com/users/elenapechurina.",
+  telegramHref: "https://t.me/elena_pechurina",
+  githubHref: "https://github.com/PechurinaLena",
+  linkedinHref: "https://www.linkedin.com/in/elena-pechurina/", 
+  behanceHref: "https://www.behance.net/elenapechurina",
   quote:
     "Design is not just what it looks like and feels like. Design is how it works.",
   quoteAuthor: "Steve Jobs",
@@ -24,6 +24,7 @@ export const contactContent = {
 
 export type Project = {
   id: string;
+  image: string;
   name: string;
   description: string;
   tags: string[];
@@ -35,39 +36,43 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: "1",
-    name: "Northwind Analytics",
-    description: "Operational dashboard with adaptive layouts and dark tables.",
-    tags: ["Dashboard", "UI", "Web"],
+    name: "SoAir",
+    description: "Hot air balloon booking app — smooth UX for a sky-high experience.",
+    tags: ["Mobile", "UX", "Figma"],
     tagColors: ["bg-sticker-pink/90", "bg-olive-gold/90", "bg-dark-purple/90"],
-    liveHref: "#",
+    liveHref: "https://soair-showcase.vercel.app/",
     placeholderBg: "#D4C5E2",
+    image: "/images/soair-project.png",
   },
   {
     id: "2",
-    name: "Lumen Retail",
-    description: "E-commerce storefront with collage-forward campaign modules.",
-    tags: ["Commerce", "Mobile", "Design"],
+    name: "WorldWave Dashboard", 
+    description: "Internal dashboard for cruise customer service — clear data, calm density.",
+    tags: ["Dashboard", "UI", "Dual Mode"],
     tagColors: ["bg-dark-purple/90", "bg-burgundy/90", "bg-olive-gold/90"],
-    liveHref: "#",
+    liveHref: "https://worldwave-dashboard.vercel.app/",
     placeholderBg: "#C5D4C2",
+    image: "/images/worldwave-project.png",
   },
   {
     id: "3",
-    name: "Harbor Notes",
-    description: "Multi-page marketing site with editorial typography.",
-    tags: ["Landing", "Content", "Figma"],
+    name: "WR Universal",
+    description: "Full brand redesign of a live Hollywood-era entertainment company.",
+    tags: ["Web Design", "Branding", "Live", "Production"],
     tagColors: ["bg-olive-gold/90", "bg-sticker-pink/90", "bg-burgundy/85"],
-    liveHref: "#",
+    liveHref: "https://wruniversal-website.vercel.app/",
     placeholderBg: "#E2D4C5",
+    image: "/images/wruniversal-project.png",
   },
   {
     id: "4",
-    name: "Studio Orbit",
+    name: "Job Games",
     description: "Product launch experience with scroll-led storytelling.",
-    tags: ["Motion", "Brand", "Next.js"],
+    tags: ["Tilda", "Brand", "Landing", "Production"],
     tagColors: ["bg-burgundy/90", "bg-sticker-pink/90", "bg-dark-purple/90"],
-    liveHref: "#",
+    liveHref: "https://job.games/en",
     placeholderBg: "#C5C8D4",
+    image: "/images/jobgames-project.png",
   },
   {
     id: "5",
@@ -77,6 +82,7 @@ export const projects: Project[] = [
     tagColors: ["bg-dark-purple/90", "bg-olive-gold/90", "bg-sticker-pink/90"],
     liveHref: "#",
     placeholderBg: "#D4C5C5",
+    image: "/images/fieldwork-project.png",
   },
   {
     id: "6",
@@ -86,5 +92,6 @@ export const projects: Project[] = [
     tagColors: ["bg-olive-gold/90", "bg-burgundy/85", "bg-dark-purple/90"],
     liveHref: "#",
     placeholderBg: "#C8D4C5",
+    image: "/images/atlas-project.png",
   },
 ];
